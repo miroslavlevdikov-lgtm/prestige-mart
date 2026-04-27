@@ -1,26 +1,21 @@
 package com.prestigemart.app.ui.composable.shared
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import com.prestigemart.app.ui.theme.LavenderBlue
-import com.prestigemart.app.ui.theme.DeepPurple
 
 @Composable
 fun BottomButtonBox(
@@ -31,35 +26,30 @@ fun BottomButtonBox(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color = MaterialTheme.colorScheme.primaryContainer)
-            .padding(20.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        val buttonShape = RoundedCornerShape(24.dp)
         Button(
             onClick = onButtonClick,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp)
-                .background(
-                    brush = Brush.linearGradient(
-                        colors = listOf(LavenderBlue, DeepPurple)
-                    ),
-                    shape = buttonShape
-                ),
+                .height(54.dp),
             enabled = isButtonEnabled,
-            shape = buttonShape,
-            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                containerColor = Color.Transparent,
-                contentColor = Color.White,
-                disabledContainerColor = Color.Transparent,
-                disabledContentColor = Color.White.copy(alpha = 0.5f)
+            shape = RoundedCornerShape(50),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
-            contentPadding = PaddingValues()
         ) {
             Text(
                 text = buttonText,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                    letterSpacing = 1.sp,
+                ),
                 textAlign = TextAlign.Center,
             )
         }

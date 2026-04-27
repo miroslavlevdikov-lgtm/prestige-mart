@@ -1,68 +1,80 @@
 package com.prestigemart.app.ui.composable.screen.onboarding
 
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.constraintlayout.compose.ConstraintLayout
-
+import coil3.compose.AsyncImage
 
 @Composable
 fun OnboardingPage(onboardingContent: OnboardingContent) {
-    ConstraintLayout(modifier = Modifier.fillMaxSize()) {
-        val (imageRef, titleRef, descRef) = createRefs()
-
-        Image(
-            painter = painterResource(id = onboardingContent.imageRes),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
             modifier = Modifier
-                .size(300.dp)
-                .clip(RoundedCornerShape(topStart = 80.dp, bottomEnd = 80.dp))
-                .constrainAs(imageRef) {
-                    top.linkTo(parent.top, margin = 60.dp)
-                    start.linkTo(parent.start)
-                    end.linkTo(parent.end)
-                }
-        )
+                .fillMaxWidth()
+                .height(340.dp)
+        ) {
+            AsyncImage(
+                model = onboardingContent.imageUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp))
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
+                        shape = RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp)
+                    )
+            )
+        }
 
-        Text(
-            text = onboardingContent.title,
-            style = MaterialTheme.typography.headlineSmall.copy(
-                textAlign = TextAlign.Center
-            ),
-            modifier = Modifier
-                .constrainAs(titleRef) {
-                    top.linkTo(imageRef.bottom, margin = 40.dp)
-                    start.linkTo(parent.start)
-                    end.linkTo(parent.end)
-                }
-                .padding(horizontal = 32.dp)
-        )
+        Spacer(modifier = Modifier.height(32.dp))
 
-        Text(
-            text = onboardingContent.description,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                textAlign = TextAlign.Center,
+        Column(
+            modifier = Modifier.padding(horizontal = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = onboardingContent.title,
+                style = MaterialTheme.typography.headlineSmall.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center
+                ),
+                color = MaterialTheme.colorScheme.onBackground
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = onboardingContent.description,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    textAlign = TextAlign.Center,
+                    lineHeight = MaterialTheme.typography.bodyMedium.lineHeight
+                ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
-            ),
-            modifier = Modifier
-                .constrainAs(descRef) {
-                    top.linkTo(titleRef.bottom, margin = 16.dp)
-                    start.linkTo(parent.start)
-                    end.linkTo(parent.end)
-                }
-                .padding(horizontal = 32.dp)
-        )
+            )
+        }
     }
-}
+}

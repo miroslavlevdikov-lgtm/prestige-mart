@@ -8,6 +8,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,8 +19,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.rounded.TipsAndUpdates
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,8 +34,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.prestigemart.app.R
 import com.prestigemart.app.data.model.Product
@@ -42,8 +44,6 @@ import com.prestigemart.app.ui.composable.shared.CardBase
 import com.prestigemart.app.ui.composable.shared.DataBasedContainer
 import com.prestigemart.app.ui.composable.shared.DataEmptyContent
 import com.prestigemart.app.ui.state.PSTMDataUiState
-import com.prestigemart.app.ui.theme.DeepPurple
-import com.prestigemart.app.ui.theme.LavenderBlue
 import com.prestigemart.app.ui.viewmodel.PSTMProductViewModel
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
@@ -77,7 +77,6 @@ private fun ProductsContent(
     onAddToCartClick: (Product) -> Unit,
 ) {
     Column(modifier = modifier) {
-
         DataBasedContainer<List<Product>>(
             dataState = productsState,
 
@@ -103,28 +102,24 @@ private fun ProductsContent(
 
 private data class Tip(val title: String, val text: String)
 
-private val sportsTips = listOf(
-    Tip("Choosing Shoes", "For trail running, choose sneakers with deep treads for better grip."),
+private val expertTips = listOf(
+    Tip("Choosing the Right Shoe", "Match your footwear to your activity — trail-specific lugs and cushioning are engineered for distinct surfaces."),
     Tip(
-        "Technical Fabrics",
-        "Cotton clothing gets wet quickly. For active workouts, use polyester and elastane for moisture wicking."
+        "Layer Strategically",
+        "A moisture-wicking base, insulating mid-layer, and weather-resistant shell gives you adaptable warmth in changing conditions."
     ),
     Tip(
-        "Layering",
-        "In cold weather, wear thermal underwear, fleece, and a windbreaker — this helps maintain optimal body temperature."
+        "Invest in Compression",
+        "Graduated compression garments reduce muscle oscillation and accelerate post-workout recovery so you can train harder, sooner."
     ),
     Tip(
-        "Comfort and Fit",
-        "Sportswear should not restrict movement. Always do a few squats when trying on new leggings."
+        "Care for Performance Fabrics",
+        "Turn technical garments inside-out and wash cold without fabric softener to preserve the moisture-management finish."
     ),
     Tip(
-        "Caring for Membrane Jackets",
-        "Wash membrane jackets with special gels without fabric softeners to preserve their breathability."
+        "Reflective Gear Matters",
+        "In low-light conditions, reflective panels and bright colorways cut accident risk dramatically — visibility is non-negotiable."
     ),
-    Tip(
-        "Visibility and Safety",
-        "For evening runs, always use clothing with reflective elements or bright accessories."
-    )
 )
 
 @Composable
@@ -134,19 +129,22 @@ private fun TipsCard(modifier: Modifier = Modifier) {
     LaunchedEffect(Unit) {
         while (true) {
             delay(6000)
-            tipIndex = (tipIndex + 1) % sportsTips.size
+            tipIndex = (tipIndex + 1) % expertTips.size
         }
     }
 
-    val currentTip = sportsTips[tipIndex]
+    val currentTip = expertTips[tipIndex]
 
     CardBase(
-        modifier = modifier.padding(horizontal = 20.dp, vertical = 20.dp)
+        modifier = modifier.padding(horizontal = 16.dp, vertical = 16.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(160.dp)
+                .background(
+                    color = MaterialTheme.colorScheme.tertiaryContainer,
+                    shape = RoundedCornerShape(20.dp)
+                )
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(
                 8.dp,
@@ -157,42 +155,45 @@ private fun TipsCard(modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Default.Info,
-                    contentDescription = null,
-                    tint = LavenderBlue,
-                    modifier = Modifier.size(20.dp)
-                )
-                Text(
-                    text = "Useful tip",
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        brush = Brush.linearGradient(
-                            listOf(LavenderBlue, DeepPurple)
+                Box(
+                    modifier = Modifier
+                        .background(
+                            color = MaterialTheme.colorScheme.tertiary,
+                            shape = RoundedCornerShape(8.dp)
                         )
-                    ),
+                        .padding(6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.TipsAndUpdates,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onTertiary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Text(
+                    text = "Expert Advice",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onTertiaryContainer,
                 )
             }
 
             AnimatedContent(
                 targetState = currentTip,
                 transitionSpec = {
-                    fadeIn(animationSpec = tween(600)) togetherWith fadeOut(
-                        animationSpec = tween(
-                            600
-                        )
-                    )
+                    fadeIn(animationSpec = tween(600)) togetherWith fadeOut(animationSpec = tween(600))
                 },
                 label = "tipAnimation"
             ) { tip ->
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         text = tip.title,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onTertiaryContainer,
                     )
                     Text(
                         text = tip.text,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f)
                     )
                 }
             }
@@ -227,30 +228,15 @@ private fun ProductsPopulated(
             )
         }
 
-        val chunkedProducts = products.chunked(2)
-        items(chunkedProducts) { rowProducts ->
-            Row(
+        items(products) { product ->
+            ProductItem(
+                product = product,
+                onProductClick = onNavigateToProductDetails,
+                onAddToCartClick = onAddToCartClick,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-                    .padding(
-                        top = if(rowProducts == chunkedProducts.first()) 20.dp else 10.dp,
-                        bottom = if(rowProducts == chunkedProducts.last()) 20.dp else 10.dp,
-                    ),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                rowProducts.forEach { product ->
-                    ProductItem(
-                        product = product,
-                        onProductClick = onNavigateToProductDetails,
-                        onAddToCartClick = onAddToCartClick,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                if (rowProducts.size == 1) {
-                    Spacer(modifier = Modifier.weight(1f))
-                }
-            }
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+            )
         }
 
         item {

@@ -6,31 +6,31 @@ import androidx.compose.runtime.Composable
 
 val AppLightColorScheme = lightColorScheme(
 
-    primary = LavenderBlue,
-    onPrimary = OnLavenderBlue,
-    primaryContainer = DeepBlueContainer,
-    onPrimaryContainer = OnDeepBlueContainer,
+    primary = ForestGreen,
+    onPrimary = OnForestGreen,
+    primaryContainer = ForestGreenContainer,
+    onPrimaryContainer = OnForestGreenContainer,
 
-    secondary = SlateBlue,
-    onSecondary = OnSlateBlue,
-    secondaryContainer = SlateBlueContainer,
-    onSecondaryContainer = OnSlateBlueContainer,
+    secondary = SageGreen,
+    onSecondary = OnSageGreen,
+    secondaryContainer = SageGreenContainer,
+    onSecondaryContainer = OnSageGreenContainer,
 
-    tertiary = DeepPurple,
-    onTertiary = OnDeepPurple,
-    tertiaryContainer = SkyBlueContainer,
-    onTertiaryContainer = OnSkyBlueContainer,
+    tertiary = RichGold,
+    onTertiary = OnRichGold,
+    tertiaryContainer = RichGoldContainer,
+    onTertiaryContainer = OnRichGoldContainer,
 
-    background = LightBackground,
+    background = WarmCream,
     onBackground = OnBackgroundDark,
 
     surface = SurfaceWhite,
     onSurface = OnBackgroundDark,
 
-    surfaceVariant = SurfaceVariantLight,
-    onSurfaceVariant = SlateBlue,
+    surfaceVariant = SurfaceVariant,
+    onSurfaceVariant = OnSurfaceVariantGreen,
 
-    outline = OutlineGray,
+    outline = OutlineGreen,
 
     error = ErrorRed,
     onError = OnError,

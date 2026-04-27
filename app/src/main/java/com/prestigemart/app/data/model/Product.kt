@@ -1,6 +1,5 @@
 package com.prestigemart.app.data.model
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.prestigemart.app.R
 
@@ -17,5 +16,5 @@ data class Product(
     val description: String,
     val category: ProductCategory,
     val price: Double,
-    @field:DrawableRes val imageRes: Int,
+    val imageUrl: String,
 )
